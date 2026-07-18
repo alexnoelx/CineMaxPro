@@ -1,0 +1,13 @@
+node_modules/
+
+videos/
+
+backup/
+backup_original/
+respaldo/
+viejo/
+
+*_backup*
+server_backup_*.js
+
+*.log

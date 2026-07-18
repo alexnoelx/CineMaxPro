@@ -1,0 +1,20 @@
+{
+  "name": "cinemaxpro",
+  "version": "1.0.0",
+  "description": "CineMaxPro Streaming Web",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "cinemaxpro",
+    "streaming",
+    "movies"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

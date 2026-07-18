@@ -1,0 +1,94 @@
+#detalle-pelicula{
+    padding:30px;
+}
+
+
+.tarjeta-detalle{
+
+    display:flex;
+    gap:30px;
+    align-items:flex-start;
+
+    background:#161616;
+    padding:25px;
+    border-radius:15px;
+
+}
+
+
+.portada-futurista img{
+
+    width:260px;
+    height:auto;
+    border-radius:12px;
+
+}
+
+
+.detalle-datos h1{
+
+    font-size:32px;
+    margin-top:0;
+
+}
+
+
+.chips-info{
+
+    margin:15px 0;
+
+}
+
+
+.chip{
+
+    display:inline-block;
+
+    background:#e50914;
+    color:white;
+
+    padding:8px 14px;
+
+    border-radius:20px;
+
+    margin:5px;
+
+    font-size:14px;
+
+}
+
+
+.bloque-detalle iframe{
+
+    width:100%;
+    max-width:700px;
+    height:400px;
+
+    border:0;
+
+}
+
+
+
+@media(max-width:700px){
+
+.tarjeta-detalle{
+
+    flex-direction:column;
+
+}
+
+
+.portada-futurista img{
+
+    width:200px;
+
+}
+
+.detalle-datos h1{
+
+    font-size:25px;
+
+}
+
+}

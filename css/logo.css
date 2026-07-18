@@ -1,0 +1,32 @@
+/* =========================
+   LOGO CINEMAXPRO
+========================= */
+
+header span{
+
+    color:white;
+
+    font-size:34px;
+
+    font-weight:900;
+
+}
+
+
+header b{
+
+    color:#e50914;
+
+    font-size:34px;
+
+    font-weight:900;
+
+}
+
+
+header span,
+header b{
+
+    letter-spacing:1px;
+
+}

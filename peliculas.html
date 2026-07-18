@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CineMaxPro - Películas</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CineMaxPro - Películas</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/logo.css">
+    <link rel="stylesheet" href="css/catalogo.css">
+
+</head>
+
+<main>
+
+    <h2>Películas populares</h2>
+
+    <div id="catalogo" class="catalogo">
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 CineMaxPro - Todos los derechos reservados.</p>
+</footer>
+
+<script src="js/peliculas.js"></script>
+<script>
+window.addEventListener("pageshow", () => {
+    const posicion = localStorage.getItem("posicionScroll");
+
+    if (posicion !== null) {
+        setTimeout(() => {
+            window.scrollTo(0, Number(posicion));
+            localStorage.removeItem("posicionScroll");
+        }, 300);
+    }
+});
+</script>
+</body>
+</html>
+

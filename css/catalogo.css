@@ -1,0 +1,62 @@
+/* =========================
+   CATALOGO CINEMAXPRO
+========================= */
+
+.catalogo{
+
+    display:grid;
+
+    grid-template-columns:repeat(3, 1fr);
+
+    gap:18px;
+
+}
+
+
+.pelicula{
+
+    font-size:14px;
+
+}
+
+
+
+.pelicula img{
+
+    width:100%;
+
+    height:220px;
+
+    object-fit:cover;
+
+    border-radius:10px;
+
+}
+
+
+
+.pelicula h3{
+
+    font-size:16px;
+
+    margin:8px 0;
+
+}
+
+
+
+.pelicula p{
+
+    font-size:14px;
+
+}
+
+
+
+.pelicula button{
+
+    padding:8px 12px;
+
+    font-size:14px;
+
+}

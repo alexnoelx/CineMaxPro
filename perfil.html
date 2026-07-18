@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfil - CineMaxPro</title>
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header>
+
+<h1>👤 Mi Perfil</h1>
+
+<nav>
+<a href="index.html">Inicio</a>
+<a href="peliculas.html">Películas</a>
+<a href="series.html">Series</a>
+<a href="anime.html">Anime</a>
+<a href="favoritos.html">Favoritos</a>
+</nav>
+
+</header>
+
+<main>
+
+<section>
+
+<h2>Usuario CineMax</h2>
+
+<p>⭐ Mis favoritos:</p>
+
+<p id="cantidadFavoritos">0 títulos guardados</p>
+
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 CineMaxPro</p>
+</footer>
+
+<script>
+
+let favoritos = JSON.parse(localStorage.getItem("favoritos")) || [];
+
+document.getElementById("cantidadFavoritos").innerHTML =
+favoritos.length + " títulos guardados";
+
+</script>
+
+</body>
+
+</html>

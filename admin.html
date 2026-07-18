@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<title>CineMaxPro Admin</title>
+
+<link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+<h1>Panel CineMaxPro</h1>
+
+<div class="panel-admin">
+
+<input id="id" placeholder="ID TMDB">
+
+<button onclick="buscarTMDB()">
+Buscar información
+</button>
+
+<div id="vista-previa"></div>
+
+<select id="categoria">
+    <option value="peliculas">Película</option>
+    <option value="series">Serie</option>
+    <option value="anime">Anime</option>
+</select>
+
+<select id="estado">
+    <option value="disponible">🎬 Disponible</option>
+    <option value="proximamente">🔜 Próximamente</option>
+</select>
+
+<div id="campoVideo">
+    <select id="video">
+    <option value="">Cargando videos...</option>
+</select>
+</div>
+
+<button onclick="agregar()">
+Agregar contenido
+</button>
+
+
+<hr>
+
+<h2>📚 Biblioteca CineMaxPro</h2>
+
+<div id="lista-admin"></div>
+
+</div>
+<script>
+const estado = document.getElementById("estado");
+const campoVideo = document.getElementById("campoVideo");
+
+estado.addEventListener("change", () => {
+
+    if (estado.value === "proximamente") {
+
+        campoVideo.style.display = "none";
+        document.getElementById("video").value = "";
+
+    } else {
+
+        campoVideo.style.display = "block";
+
+    }
+
+});
+</script>
+<script src="js/admin.js?v=2"></script>
+
+</body>
+</html>
+

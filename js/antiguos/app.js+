@@ -1,0 +1,227 @@
+const API_KEY = "364cf4795b38b12e60bcf7e2f0e4c26c";
+
+const catalogo = document.getElementById("catalogo");
+
+const bannerImagen = document.getElementById("bannerImagen");
+const bannerEtiqueta = document.getElementById("bannerEtiqueta");
+const bannerTitulo = document.getElementById("bannerTitulo");
+const bannerDescripcion = document.getElementById("bannerDescripcion");
+const bannerBoton = document.getElementById("bannerBoton");
+
+
+function verPelicula(id) {
+
+    localStorage.setItem("posicionScroll", window.scrollY);
+    localStorage.setItem("ultimaPagina", window.location.pathname);
+
+    window.location.href = "pelicula.html?id=" + id;
+}
+
+
+// Película exclusiva CineMaxPro
+
+const exclusiva = {
+
+    id: 786892,
+    titulo: "Mad Max. Furiosa",
+    imagen: "https://image.tmdb.org/t/p/original/raph7qjAGTMXaIjVxt6ZDSXRzUr.jpg",
+
+    descripcion:
+    "Una aventura brutal en el mundo de Mad Max. 🎬 Disponible en CineMaxPro.",
+
+    disponible: true
+};
+
+
+
+fetch(`https://api.themoviedb.org/3/movie/popular?api_key=${API_KEY}&language=es-ES`)
+
+.then(res => res.json())
+
+.then(datos => {
+
+
+    let peliculasBanner = [
+        exclusiva,
+        ...datos.results.slice(0,4)
+    ];
+
+
+    let actual = 0;
+
+
+    function mostrarBanner(){
+
+    bannerImagen.src = "https://image.tmdb.org/t/p/original/raph7qjAGTMXaIjVxt6ZDSXRzUr.jpg";
+
+    bannerEtiqueta.textContent = "🎬 Disponible en CineMaxPro";
+
+    bannerTitulo.textContent = "Mad Max. Furiosa";
+
+    bannerDescripcion.textContent = "Contenido exclusivo disponible para reproducir en CineMaxPro.";
+
+    bannerBoton.textContent = "▶ Reproducir";
+
+}
+
+
+        const pelicula = peliculasBanner[actual];
+
+
+        bannerImagen.style.opacity = 0;
+
+
+        setTimeout(()=>{
+
+
+            bannerImagen.src =
+            pelicula.imagen ||
+            "https://image.tmdb.org/t/p/original" + pelicula.backdrop_path;
+
+
+
+            if(pelicula.id === 786892){
+bannerEtiqueta.textContent = "🎬 Disponible en CineMaxPro";
+bannerTitulo.textContent = "Mad Max. Furiosa";
+bannerDescripcion.textContent = "Contenido exclusivo disponible para reproducir en CineMaxPro";
+bannerBoton.textContent = "▶ Reproducir";
+
+              bannerEtiqueta.textContent = "PRUEBA CINE MAX PRO";
+
+
+                bannerTitulo.textContent =
+                pelicula.titulo;
+
+
+                bannerBoton.textContent =
+console.log("BANNER FUNCIONANDO", pelicula);
+                "▶ Reproducir";
+
+
+                bannerBoton.onclick = () => {
+
+                    window.location.href =
+                    "reproductor.html?id=786892";
+
+                };
+
+
+            }else{
+
+
+                bannerEtiqueta.textContent = "";
+
+
+                bannerTitulo.textContent =
+                pelicula.title;
+
+
+                bannerDescripcion.textContent =
+                pelicula.overview;
+
+
+                bannerBoton.textContent =
+                "▶ Ver detalles";
+
+
+                bannerBoton.onclick = () => {
+
+                    verPelicula(pelicula.id);
+
+                };
+
+            }
+
+
+            bannerDescripcion.textContent =
+            pelicula.descripcion ||
+            pelicula.overview;
+
+
+            bannerImagen.style.opacity = 1;
+
+
+        },500);
+
+
+
+        actual++;
+
+
+        if(actual >= peliculasBanner.length){
+
+            actual = 0;
+
+        }
+
+    }
+
+
+
+    mostrarBanner();
+
+    setInterval(mostrarBanner,5000);
+
+
+
+    datos.results.forEach(pelicula => {
+
+
+        const tarjeta = document.createElement("div");
+
+
+        tarjeta.className = "pelicula";
+
+
+        tarjeta.innerHTML = `
+
+        <img src="https://image.tmdb.org/t/p/w500${pelicula.poster_path}">
+
+        <h3>${pelicula.title}</h3>
+
+        <p>⭐ ${pelicula.vote_average.toFixed(1)}</p>
+
+
+        <button onclick="verPelicula(${pelicula.id})">
+
+        Ver detalles
+
+        </button>
+
+        `;
+
+
+        catalogo.appendChild(tarjeta);
+
+
+    });
+
+
+})
+
+.catch(error => console.log(error));
+
+
+
+history.scrollRestoration = "manual";
+
+
+window.addEventListener("pageshow",()=>{
+
+
+const posicion =
+localStorage.getItem("posicionScroll");
+
+
+if(posicion !== null){
+
+requestAnimationFrame(()=>{
+
+window.scrollTo(0,Number(posicion));
+
+});
+
+}
+
+
+});

@@ -1,0 +1,317 @@
+// =====================================
+// CineMaxPro 2.0
+// Sistema de Detalle de Película
+// =====================================
+
+const parametros = new URLSearchParams(window.location.search);
+
+const id = parametros.get("id");
+
+const tipo = parametros.get("tipo") || "movie";
+
+const contenedor = document.getElementById("detalle-pelicula");
+
+let datosActuales = {};
+
+const URL =
+`https://api.themoviedb.org/3/${tipo}/${id}?api_key=${CONFIG.API_KEY}&language=${CONFIG.LANGUAGE}&append_to_response=videos,watch/providers,credits`;
+
+
+
+fetch(URL)
+
+.then(respuesta => respuesta.json())
+
+.then(item => {
+
+
+datosActuales = item;
+
+
+const titulo =
+item.title || item.name;
+
+
+const fecha =
+item.release_date || item.first_air_date;
+
+
+
+let plataformas = "";
+
+
+const pais =
+item["watch/providers"]?.results?.DO;
+
+
+
+if(pais && pais.flatrate){
+
+
+plataformas =
+pais.flatrate.map(p => {
+
+
+return `
+
+<div class="plataforma">
+
+<span>${p.provider_name}</span>
+
+</div>
+
+`;
+
+
+}).join("");
+
+
+}
+
+
+
+let trailer = "";
+
+
+if(item.videos?.results){
+
+
+const video =
+item.videos.results.find(
+v => v.type === "Trailer" && v.site === "YouTube"
+);
+
+
+if(video){
+
+
+trailer = `
+
+<h3>▶️ Tráiler</h3>
+
+<iframe
+
+src="https://www.youtube.com/embed/${video.key}"
+
+allowfullscreen>
+
+</iframe>
+
+`;
+
+}
+
+
+}
+contenedor.innerHTML = `
+
+<div class="detalle-contenido">
+
+
+    <img class="detalle-portada"
+
+    src="https://image.tmdb.org/t/p/w500${item.poster_path}">
+
+
+    <div class="detalle-info">
+
+
+        <h2>${titulo}</h2>
+
+
+        <p>⭐ Puntuación: ${item.vote_average}</p>
+
+
+        <p>📅 Estreno: ${fecha}</p>
+
+
+        <p>
+        🎭 Géneros:
+        ${item.genres.map(g => g.name).join(", ")}
+        </p>
+
+
+        <div class="plataformas">
+
+            <h3>📺 Disponible en:</h3>
+
+            ${
+            plataformas ||
+            "No disponible actualmente"
+            }
+
+        </div>
+
+
+        <p class="descripcion">
+
+        ${item.overview}
+
+        </p>
+
+
+        <button id="botonReproducir">
+
+        ▶ Reproducir
+
+        </button>
+
+
+        <button onclick="agregarFavorito()">
+
+        ⭐ Agregar a favoritos
+
+        </button>
+
+
+    </div>
+
+
+</div>
+
+
+
+${trailer}
+
+
+
+<h3>👥 Reparto principal</h3>
+
+
+<p>
+
+${item.credits.cast
+.slice(0,5)
+.map(actor => actor.name)
+.join(", ")}
+
+</p>
+
+
+`;
+
+
+
+const botonReproducir =
+
+document.getElementById("botonReproducir");
+
+
+
+if(botonReproducir){
+
+
+botonReproducir.onclick = () => {
+
+
+window.location.href =
+
+"reproductor.html?id=" + id;
+
+
+};
+
+
+}
+.catch(error => {
+
+    console.error(error);
+
+
+    contenedor.innerHTML = `
+
+    <p>Error al cargar la información</p>
+
+    `;
+
+});
+
+
+
+function agregarFavorito(){
+
+
+    let favoritos =
+
+    JSON.parse(
+        localStorage.getItem("favoritos")
+    ) || [];
+
+
+
+    favoritos.push({
+
+        id: datosActuales.id,
+
+        titulo:
+        datosActuales.title ||
+        datosActuales.name,
+
+        imagen:
+        datosActuales.poster_path
+
+    });
+
+
+
+    localStorage.setItem(
+
+        "favoritos",
+
+        JSON.stringify(favoritos)
+
+    );
+
+
+
+    alert("Agregado a favoritos ⭐");
+
+}
+
+
+
+// Cargar video local si existe
+
+fetch("datos/peliculas.json")
+
+.then(res => res.json())
+
+.then(videos => {
+
+
+    const videoInfo =
+
+    videos.find(v => v.id == id);
+
+
+
+    if(videoInfo){
+
+
+        document.getElementById("reproductor").innerHTML = `
+
+
+        <h2>Ver película</h2>
+
+
+        <video controls class="video-detalle">
+
+
+            <source
+
+            src="${videoInfo.video}"
+
+            type="video/mp4">
+
+
+        </video>
+
+
+        `;
+
+
+    }
+
+
+});
+

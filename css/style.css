@@ -1,0 +1,589 @@
+/* =========================
+   CINE MAX PRO
+   BASE GENERAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #111;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+main {
+    padding: 15px;
+}
+
+h1, h2, h3 {
+    color: white;
+}
+
+a {
+    color: white;
+    text-decoration: none;
+}
+
+button {
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+}
+/* =========================
+   MENU Y NAVEGACION
+========================= */
+
+header {
+    background: #000;
+    padding: 15px;
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+nav a {
+    font-size: 16px;
+}
+
+.nav-categorias {
+    position: relative;
+}
+
+#botonCategorias {
+    background: #222;
+    color: white;
+    border: 1px solid #444;
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-size: 15px;
+}
+
+.menu-categorias {
+    display: none;
+    position: absolute;
+    top: 45px;
+    left: 0;
+    background: #111;
+    width: 260px;
+    padding: 15px;
+    border-radius: 12px;
+    z-index: 50;
+}
+
+.menu-categorias.mostrar {
+    display: block;
+}
+
+.menu-categorias button {
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 10px;
+    background: #222;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    text-align: left;
+}
+/* =========================
+   BANNER PREMIUM
+========================= */
+
+.banner {
+    position: relative;
+    width: 100%;
+    height: 430px;
+    overflow: hidden;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    background: #000;
+}
+
+.banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.banner-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+    linear-gradient(
+        to right,
+        rgba(0,0,0,.85),
+        rgba(0,0,0,.35),
+        transparent
+    );
+}
+
+.banner-info {
+    position: absolute;
+    left: 35px;
+    bottom: 35px;
+    max-width: 500px;
+    z-index: 5;
+}
+
+.banner-etiqueta {
+    display: inline-block;
+    background: #b20710;
+    padding: 7px 14px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+}
+
+.banner-info h1 {
+    font-size: 42px;
+    margin-bottom: 18px;
+}
+
+.banner-info button {
+    padding: 13px 28px;
+    border-radius: 10px;
+}
+/* =========================
+   CATALOGOS Y TARJETAS
+========================= */
+
+.catalogo {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 15px;
+    padding: 15px;
+}
+
+.pelicula {
+    background: #1b1b1b;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.pelicula img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.pelicula h3 {
+    font-size: 14px;
+    padding: 10px;
+    min-height: 45px;
+}
+
+.pelicula p {
+    padding: 0 10px;
+    font-size: 14px;
+}
+
+.pelicula button {
+    margin: 10px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    background: #b20710;
+    color: white;
+    font-size: 14px;
+}
+
+/* =========================
+   DETALLE Y REPRODUCTOR
+========================= */
+
+#detalle-pelicula {
+    padding: 20px;
+}
+
+#info-pelicula {
+    background: #1b1b1b;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+#reproductor {
+    margin-top: 20px;
+}
+
+#player {
+    width: 100%;
+    border-radius: 12px;
+}
+
+
+/* =========================
+   AJUSTES MOVIL
+========================= */
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    nav {
+        gap: 8px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    .banner {
+        height: 300px;
+    }
+
+    .banner-info {
+        padding: 20px;
+    }
+
+    .banner-info h1 {
+        font-size: 28px;
+    }
+
+    .banner-info p {
+        font-size: 14px;
+    }
+
+    .catalogo {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .pelicula img {
+        height: 150px;
+    }
+
+    .pelicula h3 {
+        font-size: 12px;
+    }
+}
+.banner-info p {
+    display: none;
+}
+/* =========================
+   DETALLE DE PELICULA
+========================= */
+
+#detalle-pelicula {
+    padding: 20px;
+}
+
+.detalle-contenido {
+    display: flex;
+    gap: 25px;
+    background: #181818;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.detalle-portada {
+    width: 260px;
+    height: 390px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.detalle-info {
+    flex: 1;
+}
+
+.detalle-info h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.detalle-info p {
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.descripcion {
+    color: #ddd;
+}
+
+.plataformas {
+    margin: 20px 0;
+}
+
+.plataforma {
+    display: inline-block;
+    background: #222;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin: 5px;
+}
+
+.detalle-info button {
+    background: #b20710;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin: 5px;
+    font-size: 16px;
+}
+
+iframe {
+    width: 100%;
+    max-width: 700px;
+    height: 350px;
+    border-radius: 12px;
+}
+
+.video-detalle {
+    width: 100%;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+
+/* MÓVIL */
+
+@media(max-width:600px){
+
+    .detalle-contenido {
+        flex-direction: column;
+        align-items: center;
+    }
+
+
+    .detalle-portada {
+        width: 200px;
+        height: 300px;
+    }
+
+
+    .detalle-info h2 {
+        font-size: 25px;
+        text-align: center;
+    }
+
+}
+/* =========================
+   DETALLE FUTURISTA
+========================= */
+
+.tarjeta-detalle {
+    display: flex;
+    gap: 25px;
+    padding: 25px;
+    background: linear-gradient(
+        145deg,
+        #1b1b1b,
+        #080808
+    );
+    border-radius: 20px;
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.7);
+}
+
+
+.portada-futurista {
+    flex-shrink: 0;
+}
+
+
+.portada-futurista img {
+
+    width: 240px;
+    height: 360px;
+
+    object-fit: cover;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 0 25px rgba(255,255,255,.15);
+
+}
+
+
+
+.detalle-datos {
+
+    flex: 1;
+
+}
+
+
+
+.detalle-datos h1 {
+
+    font-size: 34px;
+
+    margin-bottom: 20px;
+
+}
+
+
+
+.chips-info {
+
+    margin-bottom: 15px;
+
+}
+
+
+
+.chip {
+
+    display: inline-block;
+
+    background: #252525;
+
+    border: 1px solid #444;
+
+    padding: 8px 12px;
+
+    border-radius: 20px;
+
+    margin: 4px;
+
+}
+
+
+
+.bloque-detalle {
+
+    background: #151515;
+
+    padding: 18px;
+
+    border-radius: 15px;
+
+    margin-top: 20px;
+
+}
+
+
+
+.acciones-detalle {
+
+    margin-top: 20px;
+
+}
+
+
+
+.acciones-detalle button {
+
+    background: #b20710;
+
+    color:white;
+
+    border:none;
+
+    padding:12px 22px;
+
+    border-radius:10px;
+
+    margin-right:10px;
+
+}
+
+
+
+.video-futurista {
+
+    width:100%;
+
+    border-radius:15px;
+
+}
+
+
+
+
+@media(max-width:700px){
+
+    .tarjeta-detalle {
+
+        flex-direction:column;
+
+        align-items:center;
+
+    }
+
+
+    .portada-futurista img {
+
+        width:210px;
+
+        height:315px;
+
+    }
+
+
+    .detalle-datos h1 {
+
+        text-align:center;
+
+        font-size:28px;
+
+    }
+
+}
+
+/* =========================
+   PANEL ADMIN CINEMAXPRO
+========================= */
+
+#lista-admin{
+    padding:20px;
+}
+
+#lista-admin h3{
+    color:white;
+    margin:20px 0;
+    font-size:22px;
+}
+
+.admin-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+
+.admin-card{
+    background:#151515;
+    border-radius:12px;
+    overflow:hidden;
+    padding-bottom:15px;
+    color:white;
+}
+
+.admin-card img{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+}
+
+.admin-card h4{
+    padding:10px;
+    margin:0;
+    font-size:16px;
+}
+
+.admin-card p{
+    padding:0 10px;
+    margin:8px 0;
+}
+
+.admin-card button{
+    margin:5px;
+    padding:8px 12px;
+    border:none;
+    border-radius:8px;
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CineMaxPro - Buscar</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+<header>
+    <h1>CineMaxPro</h1>
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="buscar.html">Buscar</a>
+        <a href="peliculas.html">Películas</a>
+        <a href="favoritos.html">Favoritos</a>
+    </nav>
+</header>
+
+<main>
+
+    <h2>Buscar películas</h2>
+
+    <input 
+        type="text" 
+        id="busqueda" 
+        placeholder="Escribe una película..."
+    >
+
+    <button id="botonBuscar">
+        Buscar
+    </button>
+    <section>
+        <div id="resultados" class="catalogo">
+            <!-- Resultados de búsqueda -->
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 CineMaxPro - Todos los derechos reservados.</p>
+</footer>
+
+<script src="js/buscar.js"></script>
+<script>
+window.addEventListener("pageshow", () => {
+    const posicion = localStorage.getItem("posicionScroll");
+
+    if (posicion !== null) {
+        setTimeout(() => {
+            window.scrollTo(0, Number(posicion));
+            localStorage.removeItem("posicionScroll");
+        }, 300);
+    }
+});
+</script>
+</body>
+</html>
+
